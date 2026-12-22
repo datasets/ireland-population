@@ -1,6 +1,6 @@
 About 5.5 million people lived in Ireland in April 2026. In 1841, just before the Great Famine, the same 26 counties held 6.5 million. This dataset has the population of every county at each census since 1841, and national estimates for every year since 1950.
 
-All figures cover the 26 counties that became the Republic of Ireland, even before partition. The whole island had about 8.2 million people in 1841.
+All figures cover the 26 counties that became the Republic of Ireland, even before partition. The whole island had about [8.2 million people in 1841](https://api.parliament.uk/historic-hansard/commons/1907/apr/09/population-of-ireland).
 
 ## What stands out
 
@@ -20,15 +20,15 @@ The county files have no total or city rows, and at every census the counties ad
 
 ## Caveats
 
-- **Censuses and estimates count slightly different people.** A census counts everyone present on the night, visitors included. Since 2006 the April estimates count usual residents, including those briefly abroad. In 2022 the census found 5.15 million and the estimate was 5.18 million.
+- **Censuses and estimates count slightly different people.** A census counts everyone present on the night, visitors included. Since 2006 the April estimates count usual residents instead. The 2027 census will switch to usual residents too, so it will not be quite like the earlier ones. In 2022 the census found 5.15 million and the estimate was 5.18 million.
 - **Census years are uneven**: every ten years to 1911, then 1926, 1936 and 1946, and roughly every five since.
-- **Counties are counted within the borders of each census year.** Borders moved slightly, mainly in 1898; the [1926 census report](https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T4_ocr.pdf) calls those changes "comparatively unimportant". Tipperary is one county throughout, and Dublin includes the city and its suburbs.
+- **Counties are counted within the borders of each census year.** Borders moved slightly, mainly in 1898; the [1926 census report](https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T4_ocr.pdf) calls the changes up to 1911 "comparatively unimportant". Tipperary is one county throughout, and Dublin includes the city and its suburbs.
 - **The army and navy are left out in 1841 and 1851** and included from 1861.
 - **Estimates are rounded to the nearest 100**, and recent ones may be revised after the next census.
 
 ## Source and licence
 
-Central Statistics Office (CSO), Ireland: tables [FY001](https://data.cso.ie/table/FY001), [PEA01](https://data.cso.ie/table/PEA01), [PEA08](https://data.cso.ie/table/PEA08) and [CNA13](https://data.cso.ie/table/CNA13). The CSO licenses its statistics under [Creative Commons Attribution 4.0](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/): credit the Central Statistics Office. DataHub calculated the percentages of 1841.
+Central Statistics Office (CSO), Ireland: tables [FY001](https://data.cso.ie/table/FY001), [PEA01](https://data.cso.ie/table/PEA01), [PEA08](https://data.cso.ie/table/PEA08) and [CNA13](https://data.cso.ie/table/CNA13). The CSO licenses its statistics under [Creative Commons Attribution 4.0](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/): credit the Central Statistics Office. DataHub calculated the percentages of 1841, and adds up the under-1 and 1-4 groups for ages 0-4, because the CSO's own 0-4 figure for girls in 1991 does not fit its total.
 
 ## Upkeep
 
