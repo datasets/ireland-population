@@ -1,0 +1,699 @@
+{
+  "name": "ireland-population",
+  "title": "Population of Ireland by County since 1841",
+  "description": "Ireland has about 5.5 million people, a million fewer than the 6.5 million who lived in the same 26 counties in 1841, just before the Great Famine. Population by county and sex at every census since 1841, with yearly national estimates since 1950.",
+  "keywords": [
+    "Ireland population",
+    "population of Ireland by county",
+    "Ireland population 1841",
+    "Irish famine population",
+    "Ireland census by county",
+    "Irish county population",
+    "Ireland population by year",
+    "Ireland population by age"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Central Statistics Office (Ireland), table FY001: Population at Each Census, 1841 to 2022",
+      "path": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/FY001/CSV/1.0/en"
+    },
+    {
+      "title": "Central Statistics Office (Ireland), table PEA01: Population Estimates (Persons in April) since 1950",
+      "path": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/PEA01/CSV/1.0/en"
+    },
+    {
+      "title": "Central Statistics Office (Ireland), table PEA08: Estimated Population (Persons in April) by county since 2017",
+      "path": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/PEA08/CSV/1.0/en"
+    },
+    {
+      "title": "Central Statistics Office (Ireland), table CNA13: population by province and county, 1841 to 2016",
+      "path": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CNA13/CSV/1.0/en"
+    }
+  ],
+  "status": "monitored",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "population-by-county": {
+          "key": [
+            "year",
+            "county"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "population": {
+          "key": [
+            "year",
+            "series"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "population-by-age": {
+          "key": [
+            "year",
+            "age_group"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "county-estimates": {
+          "key": [
+            "year",
+            "county"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "population-by-county",
+      "path": "data/population-by-county.csv",
+      "title": "Population of each of Ireland's 26 counties at every census since 1841, by sex",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "county"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Census year. Gaps between censuses vary from 2 to 15 years.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County. Dublin, Cork, Galway, Limerick and Waterford include their cities; Tipperary is North and South together.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "province",
+            "type": "string",
+            "description": "Province the county belongs to. Ulster here means only its three counties in the Republic: Cavan, Donegal and Monaghan.",
+            "constraints": {
+              "enum": [
+                "Leinster",
+                "Munster",
+                "Connacht",
+                "Ulster"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People counted in the county on census night.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Males counted in the county on census night.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Females counted in the county on census night.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "percent_of_1841",
+            "type": "number",
+            "description": "Population as a percentage of the county's 1841 population (100 = the same as 1841). Calculated by DataHub.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Population of Ireland (26 counties) at every census since 1841, and estimated each April since 1950",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "series"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Census year, or the year of the April estimate.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "Census: people counted on census night. April estimate: the statistics office's yearly estimate, rounded to the nearest 100.",
+            "constraints": {
+              "enum": [
+                "Census",
+                "April estimate"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Number of people.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Number of males.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Number of females.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "county-estimates",
+      "path": "data/county-estimates.csv",
+      "title": "Estimated population of each county every April since 2017, by sex",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "county"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the April estimate.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County. Dublin, Cork, Galway, Limerick and Waterford include their cities; Tipperary is North and South together.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "province",
+            "type": "string",
+            "description": "Province the county belongs to. Ulster here means only its three counties in the Republic: Cavan, Donegal and Monaghan.",
+            "constraints": {
+              "enum": [
+                "Leinster",
+                "Munster",
+                "Connacht",
+                "Ulster"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Estimated number of people living in the county in April, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Estimated number of males, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Estimated number of females, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "population-by-age",
+      "path": "data/population-by-age.csv",
+      "title": "Estimated population of Ireland by five-year age group and sex every April since 1950",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "age_group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the April estimate.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "Age in years, in five-year groups from 0-4 to 80-84, then 85+. The groups do not overlap.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Estimated number of people in the age group, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male",
+            "type": "integer",
+            "description": "Estimated number of males, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female",
+            "type": "integer",
+            "description": "Estimated number of females, rounded to the nearest 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "county-share-of-1841",
+      "title": "21 of Ireland's 26 counties have fewer people than in 1841; Leitrim has under a quarter",
+      "description": "Each county's population at the 2022 census as a percentage of its population in 1841. Only Dublin and four counties near it are above their 1841 level.",
+      "resources": [
+        "population-by-county"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 560,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr == 2022"
+          },
+          {
+            "calculate": "toNumber(datum.percent_of_1841)",
+            "as": "pct"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "pop"
+          },
+          {
+            "calculate": "datum.pct < 100 ? 'Below 1841' : 'Above 1841'",
+            "as": "side"
+          },
+          {
+            "calculate": "format(datum.pct, '.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "county",
+            "type": "nominal",
+            "sort": {
+              "field": "pct",
+              "order": "ascending",
+              "op": "max"
+            },
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "domain": false,
+              "labelFontSize": 12
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    420
+                  ]
+                },
+                "axis": {
+                  "title": "2022 population as a percentage of 1841",
+                  "values": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                  ],
+                  "labelExpr": "datum.value + '%'",
+                  "grid": true,
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "color": {
+                "field": "side",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Below 1841",
+                    "Above 1841"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "county",
+                  "title": "County"
+                },
+                {
+                  "field": "pop",
+                  "title": "Population in 2022",
+                  "format": ","
+                },
+                {
+                  "field": "lab",
+                  "title": "Share of 1841 population"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.county == 'Leitrim'"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                3
+              ],
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "datum": 100,
+                "type": "quantitative"
+              },
+              "y": null
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.county == 'Leitrim'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 11,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "datum": 100,
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Same as in 1841"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#374151"
+            },
+            "encoding": {
+              "x": {
+                "field": "pct",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "population-since-1841",
+      "title": "Ireland's population fell from 6.5 million in 1841 to 2.8 million in 1961, then almost doubled to 5.5 million",
+      "description": "People in the 26 counties that are now the Republic of Ireland: census counts since 1841 and yearly April estimates since 1950.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population) / 1000000",
+            "as": "m"
+          },
+          {
+            "calculate": "datum.series == 'Census' ? 'Census' : 'Yearly estimate'",
+            "as": "kind"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "(datum.kind == 'Census' && (datum.yr == 1841 || datum.yr == 1961)) || datum.yr == datum.last ? datum.yr + ': ' + format(datum.m, '.1f') + 'm' : ''",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 1835,
+              "domainMax": 2045,
+              "nice": false
+            },
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "values": [
+                1841,
+                1860,
+                1880,
+                1900,
+                1920,
+                1940,
+                1960,
+                1980,
+                2000,
+                2020
+              ],
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "m",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                7
+              ]
+            },
+            "axis": {
+              "title": "People (millions)",
+              "tickCount": 7,
+              "gridColor": "#e5e7eb"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Census",
+                    "Yearly estimate"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "kind",
+                  "title": "Figure"
+                },
+                {
+                  "field": "m",
+                  "title": "People (millions)",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.lab != '' && datum.yr != 1961"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "dy": -10,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.lab != '' && datum.yr == 1961"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": 18,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
