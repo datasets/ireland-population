@@ -571,7 +571,7 @@
             "type": "quantitative",
             "scale": {
               "domainMin": 1835,
-              "domainMax": 2045,
+              "domainMax": 2038,
               "nice": false
             },
             "axis": {
@@ -626,7 +626,7 @@
                   ],
                   "range": [
                     "#111827",
-                    "#2563eb"
+                    "#8b929d"
                   ]
                 },
                 "legend": {
